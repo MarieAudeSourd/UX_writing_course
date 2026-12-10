@@ -4,7 +4,7 @@ Module 2 · Monday 1 February 2027 · Budeezy is a fictional app created for thi
 
 ---
 
-## 1. Case: how Budeezy's "Connect your bank" screen got its words (slide 9)
+## 1. Case: how Budeezy's "Connect your bank" screen got its words (slide 10)
 
 Budeezy is a budgeting app. Last year, the team added a screen where users connect their bank account so their spending appears automatically. Here is what happened, week by week.
 
@@ -27,7 +27,7 @@ Have a project of your own? You may use it instead. It is never required.
 
 ---
 
-## 2. Stakeholder cards (slides 20 and 23)
+## 2. Stakeholder cards (slides 21 and 24)
 
 The project for every card: **Budeezy Plus users (€4.99 a month) can cancel inside the app.** Today they must email Support.
 
@@ -57,7 +57,7 @@ The project for every card: **Budeezy Plus users (€4.99 a month) can cancel in
 
 ---
 
-## 3. Observer sheet (slide 23)
+## 3. Observer sheet (slide 24)
 
 Round: 1 / 2 · Stakeholder played: ______________
 
@@ -73,7 +73,7 @@ Round: 1 / 2 · Stakeholder played: ______________
 
 ---
 
-## 4. Content brief template (slide 25)
+## 4. Content brief template (slide 26)
 
 Write your brief in a document your group shares (Google Doc or Word), using these 6 headings. One page is enough.
 

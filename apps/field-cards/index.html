@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UX Writing Field Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Hind:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --paper:#FFFCF8; --card:#FFFFFF; --ink:#3A2152; --muted:#6E5C82; --line:#ECDDF6;
+  --violet:#6700BF; --magenta:#E3036F; --coral:#FB3463; --tint:#F5ECFC;
+  --do:#1E7A4C; --dont:#B3372E; --focus:#6700BF;
+  --display:"League Spartan", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body:"Hind", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#170B27; --card:#221236; --ink:#EFE4FA; --muted:#B9A7CF; --line:#3A2752;
+    --violet:#C9A2FF; --magenta:#FF6FA8; --coral:#FB3463; --tint:#2C1A45;
+    --do:#5CC98F; --dont:#F08278; --focus:#C9A2FF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#170B27; --card:#221236; --ink:#EFE4FA; --muted:#B9A7CF; --line:#3A2752;
+  --violet:#C9A2FF; --magenta:#FF6FA8; --coral:#FB3463; --tint:#2C1A45;
+  --do:#5CC98F; --dont:#F08278; --focus:#C9A2FF;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-inline:16px;padding-block:0 48px}
+.wrap{max-width:1180px;margin-inline:auto}
+header{padding-block:40px 20px;display:grid;gap:14px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--magenta)}
+.eyebrow svg{width:28px;height:28px;flex:none}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,62px);line-height:1;margin:0;color:var(--violet);text-wrap:balance}
+h1 .hl{color:var(--magenta)}
+.lede{max-width:64ch;margin:0;color:var(--ink);font-size:18px}
+.lede strong{color:var(--violet)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1 1 240px;min-width:0}
+input[type=search],select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:100%}
+select{width:auto}
+.chip{font:inherit;font-size:15px;color:var(--violet);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--violet);color:var(--paper);border-color:var(--violet)}
+.chip .n{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:5px}
+.tool{font:inherit;font-size:15px;background:none;border:none;color:var(--magenta);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:5px 4px}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;padding-block:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:grid;gap:10px}
+.meta{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.code{font-size:13px;font-weight:600;color:var(--violet);background:var(--tint);border-radius:999px;padding:2px 10px}
+.code b{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--muted);margin-left:4px}
+.sess{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.sess span{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.card h2{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.1;margin:0;color:var(--violet);text-wrap:balance}
+.rule{margin:0;color:var(--magenta)}
+.toggle{justify-self:start;font:inherit;font-size:15px;font-weight:600;color:var(--violet);background:none;border:none;padding:4px 0;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.toggle .ch{display:inline-block;transition:transform .15s}
+.toggle[aria-expanded="true"] .ch{transform:rotate(90deg)}
+.detail{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:10px;font-size:16px}
+.detail p{margin:0}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.ex{border-radius:8px;padding:8px 10px;background:var(--tint)}
+.ex.do .lbl{color:var(--do)} .ex.dont .lbl{color:var(--dont)}
+.ex.dont q{text-decoration:line-through;text-decoration-color:var(--dont);text-decoration-thickness:1.5px}
+q{quotes:"\201C" "\201D"}
+.src{font-size:14px;color:var(--muted)}
+.more{margin:0;padding:8px 10px;border-left:3px solid var(--magenta);background:var(--tint);border-radius:0 8px 8px 0}
+.more a{color:var(--violet);font-weight:600;text-underline-offset:3px}
+.more cite{color:var(--violet);font-weight:600;font-style:italic}
+.more .by{display:block;font-size:14px;color:var(--muted)}
+.empty{padding:40px 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:14px;max-width:70ch}
+@media (prefers-reduced-motion: reduce){.toggle .ch{transition:none}}
+@media (max-width:480px){.count{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M64 0H0V49.2H12.4V64L36.5 49.2H64L64 0Z" fill="var(--coral)"/></svg>UX writing programme · best practices deck</div>
+    <h1>UX Writing <span class="hl">Field Cards</span></h1>
+    <p class="lede">Every best practice from the course on one card. <strong>This deck uses progressive disclosure:</strong> each card shows the rule first. Open it when you need the reason, a do and don't pair, and the source. <strong>These are defaults, not laws:</strong> apply them when they serve the experience.</p>
+  </header>
+
+  <div class="bar" role="region" aria-label="Filter the cards">
+    <div class="row">
+      <div class="search"><label for="q" class="lbl">Search</label><input id="q" type="search" placeholder="Try “button”, “error” or “Arabic”" autocomplete="off"></div>
+      <div><label for="mod" class="lbl">Module</label>
+        <select id="mod">
+          <option value="">All modules</option>
+          <option value="1">Module 1: Foundations and accessibility</option>
+          <option value="2">Module 2: Content strategy and testing</option>
+          <option value="3">Module 3: Transcultural and global UX</option>
+        </select></div>
+    </div>
+    <div class="row" id="themes" role="group" aria-label="Theme"></div>
+    <div class="row">
+      <button class="tool" id="expand" type="button">Open all cards</button>
+      <button class="tool" id="reset" type="button">Clear filters</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <p class="empty" id="empty" hidden>No card matches. Try another word, or clear the filters.</p>
+
+  <footer>Examples use Budeezy, the fictional budgeting app from the course case study. “Source” names where each rule comes from. “Read more” points to one established article, guideline or book for going further. WCAG numbers refer to WCAG 2.2.<br>© 2026 Marie-Aude Sourd. All rights reserved.</footer>
+</div>
+
+<script>
+const THEMES = {
+  FND:"Foundations", HEU:"Nielsen's 10 heuristics", CLR:"Clarity and structure", CON:"Consistency and load", CMP:"Components",
+  ACC:"Accessibility and inclusion", VTE:"Voice, tone and ethics", STR:"Strategy and testing",
+  AUD:"Audiences and conventions", GLB:"Global and devices"
+};
+const C = (t,title,rule,why,dos,dont,src,s)=>({t,title,rule,why,dos,dont,src,s});
+const CARDS = [
+C("FND","Product words aren't marketing words","Marketing writes to people who don't have the product yet. UX writing writes to people who are using it.","The goal differs: marketing sells, product copy helps users reach their goals inside the product.","Your budget resets on 1 November.","Unlock the smartest way to master your money! (inside Settings)","Ben-David, ch. 1, fig. 1-4",["S1"]),
+C("FND","It's this AND that","A user is also a customer and a lead. Write for the whole lifecycle, not for one screen.","Journeys loop: ad, sign-up, free user, Plus offer, subscriber, cancellation, win-back. At each step the words are both product and marketing.","Plan the voice for every lifecycle moment together with marketing.","Marketing and product write the same moment in two different voices.","Course principle",["S1","S5"]),
+C("FND","Design with intent","Every word has a job for the user. If it has none, cut it.","UX is not decoration: each choice should translate into a better experience (useful, usable, desirable).",null,null,"Course principle; Morville, UX honeycomb",["S1"]),
+C("FND","Best practices serve the experience","Apply a best practice only when it makes sense. Never break the experience to follow a rule.","Every card in this deck is a default, not a law. Context, users and stakes decide.",null,null,"Course principle",["S1","S2"]),
+C("FND","Friction on purpose","Slow people down when a mistake would be costly. Let them pause, read and rest.","Speed is not always the goal: sending money, deleting data or accepting a risk deserve a moment of attention. Long tasks deserve a break.","Review your transfer: €500 to Anna Keller. Send €500","One tap sends the money, with no review","Course principle",["S2","S5","S7"]),
+C("FND","Words are cheap to test","Copy changes cost little compared with design and code, so test them.","High return on investment, with limits: every change must be translated, may need legal review, and an A/B test needs enough traffic.",null,null,"Course principle; Ben-David, ch. 1",["S1","S6"]),
+
+C("HEU","#1 Visibility of system status","Tell users what is happening, and what just happened, in time.","Users trust a product that keeps them informed. Silence after a tap makes them tap again or give up.","Connecting to your bank… This can take up to 30 seconds.","(spinner with no text)","Nielsen, heuristic #1; example: Budeezy",["S2", "S3"]),
+C("HEU","#2 Match the real world","Use the users' words and concepts, not internal or technical jargon.","Users understand what they already know. A team's internal names mean nothing to them.","Your budget for groceries","Spending envelope GRC-01","Nielsen, heuristic #2; example: Budeezy",["S2"]),
+C("HEU","#3 User control and freedom","Give users a clearly labelled way out: undo, cancel, go back.","People make mistakes and change their minds. A clear exit lets them explore without fear.","Expense deleted. Undo","Are you sure? (with no way back after)","Nielsen, heuristic #3; example: Budeezy",["S2"]),
+C("HEU","#4 Consistency and standards","Same word, same action, same format, everywhere. Follow the conventions users know.","Users shouldn't wonder whether different words mean different things.","Delete (on every screen)","Delete · Remove · Erase for the same action","Nielsen, heuristic #4; example: Budeezy",["S2", "S7"]),
+C("HEU","#5 Error prevention","Prevent mistakes before they happen: clear labels, examples, constraints, confirmations for risky actions.","Preventing an error is better than writing a good error message.","Amount (in euros, for example 25.50)","Amount","Nielsen, heuristic #5; example: Budeezy",["S1", "S2"]),
+C("HEU","#6 Recognition rather than recall","Show options, rules and examples where users need them. Don't make them remember.","Working memory is small. Recognising is much easier than recalling.","Password: at least 8 characters, including a number (shown under the field while typing)","Password rules shown only on the previous screen","Nielsen, heuristic #6; example: Budeezy",["S2", "S3"]),
+C("HEU","#7 Flexibility and efficiency","Let experienced users go faster, without confusing new ones.","Shortcuts, defaults and remembered choices save time for regular users.","Use last month's budget","(users rebuild the same budget every month)","Nielsen, heuristic #7; example: Budeezy",["S2"]),
+C("HEU","#8 Aesthetic and minimalist design","Every extra word competes with the words that matter. Keep only what helps now.","Irrelevant text lowers the visibility of the relevant text.","You've spent 80% of your groceries budget.","We wanted to let you know that, according to our calculations, you may have now spent around 80% of…","Nielsen, heuristic #8; example: Budeezy",["S2"]),
+C("HEU","#9 Help users recover from errors","Say what went wrong in plain words, and how to fix it. Never blame users.","A good error message gets users back on track. An error code stops them.","That card has expired. Add a new card to keep Plus.","Error 402: payment declined.","Nielsen, heuristic #9; example: Budeezy",["S1", "S3"]),
+C("HEU","#10 Help and documentation","Put help where the question comes up, short and focused on the task.","The best help is the one users don't have to search for.","Why do we need this? (link next to the bank login field)","See our FAQ (link in the footer)","Nielsen, heuristic #10; example: Budeezy",["S2"]),
+
+C("CLR","Clear, concise, helpful","Check every string against all three. When they conflict, clarity wins.","A shorter string that users misunderstand is not an improvement.","Enter an email address like name@example.com","Invalid input.","Google I/O 2017, How Words Can Make Your Product Stand Out",["S1","S2"]),
+C("CLR","Strip it back","Cut everything that carries no meaning, clarity or voice. Stop when the next cut would lose something.","The goal is not the shortest text. It is a text with nothing left to cut.","Create your first budget","You can now easily start creating your very first budget right here","Course exercise, Session 2",["S2"]),
+C("CLR","Frontload what matters now","Put the most important words first: the action in a task, the value in a decision, the goal in a list.","People scan the first two or three words and decide whether to read on.","Update your card to keep Plus","To keep enjoying all the benefits of Plus, please update your card","Ben-David, ch. 2; NN/g, First 2 Words",["S2"]),
+C("CLR","Message first, modifier after","Write “Apply now”, not “Now apply”. Assume users read only the first words.","The first word should carry the meaning on its own.","Get advice fast","Quickly get advice","Ben-David, fig. 2-22",["S2"]),
+C("CLR","Let the title carry the context","When the heading says it all, keep the button short, and give screen readers the full name.","Repeating the heading in a long button breaks scannability. Screen reader users who jump between buttons still need the context.","Heading “Connect your bank” + button “Start” (accessible name “Start bank connection”)","Button “Select your bank from the list below to begin”","Ben-David, fig. 2-23; WCAG 2.5.3",["S1","S2"]),
+C("CLR","Write from the user's side","Describe what users can do or get, not what the system did.","Users care about the result for them, not the machinery.","Your spending is now sorted for you","Transaction categorisation engine updated","Course principle",["S2"]),
+C("CLR","Say it positively","Avoid negatives. Never use double negatives.","Each negative adds a step of mental work, and double negatives cause mistakes.","☐ Email me about offers","☐ Uncheck if you don't want to stop receiving emails","Course principle",["S2","S5"]),
+C("CLR","Repeated words belong higher up","If the same word repeats in every option, move it to the heading or menu label.","Repeated first words are skipped by scanning eyes (the bypassing pattern) and waste space.","Manage request: Re-open · Cancel · Delete","Manage: Re-open request · Cancel request · Delete request","Ben-David, fig. 2-33",["S2"]),
+C("CLR","Make white space count","Use empty space to group, separate and emphasise. Don't fill it just because it's there.","Space shows where one idea ends and the next begins. Every element added competes with the others. Design with intent.",null,null,"Course principle; WCAG 1.4.12 Text Spacing",["S2"]),
+C("CLR","Users read what they came for","Text is too much when it doesn't answer the user's question right now.","People weigh value against effort. On an average page they read at most about 28% of the words.",null,null,"NN/g, How Little Do Users Read?; information foraging",["S2"]),
+C("CLR","Follow the thought process","Order content by the questions in the user's head, not by the company's structure.","What is it? What does it cost? What do I need? What happens next?",null,null,"Information architecture, Session 2",["S2"]),
+C("CLR","Disclose progressively","Show what users need now. Put the rest one clear step away.","It lowers cognitive load. The trigger must say what it reveals, and anything users need to decide (fees, risks, deadlines) stays visible.","Show all fees","More…","NN/g, Progressive Disclosure",["S2"]),
+C("CLR","Plain language is an outcome","Readers can find, understand and use what they need. Check it with them.","Plain English is a set of techniques. Plain language is the result, tested with real readers.",null,null,"ISO 24495-1:2023; Jarrett, Effortmark",["S2","S6"]),
+
+C("CON","Respect working memory","People hold about 4 chunks at once. Every extra effort competes with their task.","Good copy removes the effort the design adds, so users can focus on the effort the task needs.",null,null,"Cowan (2001); Sweller (1988)",["S2"]),
+C("CON","One word per thing","Always the same word for the same thing, everywhere in the product.","Consistent words are learned once. Different words make users relearn and wonder whether two things differ.","budget · budget · budget","budget · spending limit · plan","Nielsen, heuristic #4",["S2"]),
+C("CON","Sets share a structure","Labels in a set follow one pattern.","A shared pattern makes the whole set faster to scan and understand.","Choose how to pay · Pay your vendors · Repay us","Payment method · Pay your vendors · Repay","Ben-David, fig. 2-7",["S2","S5"]),
+C("CON","Decide once, keep it","Sentence case or title case, one typography, one voice. Don't change them every now and then.","Words are designed, and so are sentences. Inconsistency reads as carelessness.",null,null,"Course principle",["S2"]),
+C("CON","Follow conventions","Users expect your product to work like the others they use.","Breaking a convention costs learning time. Do it only when the gain is clear.",null,null,"Jakob's law",["S7"]),
+
+C("CMP","CTAs lead forward","A call to action goes to the most direct next step or fix.","It helps users make a decision, not rethink one.","Update payment method","OK","Course principle",["S1"]),
+C("CMP","Buttons start with a verb","Say what happens when users select the button.","Generic labels force users to read the whole screen to guess the result.","Create account","Submit","Course principle",["S1"]),
+C("CMP","Links make sense alone","Name the destination, never “click here”.","Screen reader users often browse a list of links with no surrounding text.","See Plus pricing","Click here","WCAG 2.4.4",["S1","S3"]),
+C("CMP","Labels stay visible","Never use placeholder text as the only label.","A placeholder disappears when users type, and often has low contrast.",null,null,"WCAG 3.3.2",["S1","S3"]),
+C("CMP","Errors fix, they don't blame","Say what went wrong and how to fix it. No codes, no blame.","Users need a way forward, not a diagnosis.","That email is already registered. Log in or use another email.","Error 403: authentication failure.","WCAG 3.3.1, 3.3.3",["S1"]),
+C("CMP","Empty states guide","Say why the screen is empty and what to do next.","An empty screen is the best moment to show the next step.","No spending yet. Connect a bank to see where your money goes.","No data.","Course principle",["S1"]),
+C("CMP","Confirm only what can't be undone","One confirmation step for irreversible actions, with specific buttons.","Every other confirmation is friction.","Cancel subscription · Keep Plus","Yes · No","Course principle; Self-Study 2",["S1","S5"]),
+C("CMP","Write for every device","Don't say “swipe” on a desktop. Use “select”, or write one string per device.","The same string may appear on a phone, a desktop, a watch or a lock screen, where it gets cut off.","Select a category","Swipe left to change the category (on desktop)","Course principle",["S5"]),
+
+C("ACC","Give each image a job","Decorative image: empty alt text. Informative image: say what it communicates.","Screen readers read alt text aloud, so decorative descriptions are noise.","alt=\"Secure connection\"","alt=\"padlock-icon-blue.png\"","WCAG 1.1.1",["S3"]),
+C("ACC","Never colour alone","Pair colour with text or an icon.","Colour-blind users and screen reader users miss colour-only signals.","Red outline + “Enter your email”","Red outline only","WCAG 1.4.1",["S3"]),
+C("ACC","Go easy on ALL CAPS","Caps read as shouting and are slower to read. Use styling, not typed capitals.","Some screen readers spell out capitalised words as if they were acronyms.",null,null,"Course principle",["S3"]),
+C("ACC","Emoji are read aloud","Screen readers say the full name of every emoji, every time.","Emoji also look different on each platform and mean different things across cultures.",null,"Great job 🎉🎉🎉 (read as “party popper” three times)","Course principle",["S3","S8"]),
+C("ACC","Every gesture has an alternative","Swipe, pinch and drag must also work with a single tap or click, and the copy says so.","Not everyone can perform complex gestures.",null,null,"WCAG 2.5.1, 2.5.7",["S3"]),
+C("ACC","Visible label in the accessible name","The accessible name must contain the words users see.","Voice-control users say what they see on screen.",null,null,"WCAG 2.5.3",["S3"]),
+C("ACC","Announce status messages","Success and error messages must reach screen readers.","A toast that appears silently doesn't exist for a blind user.",null,null,"WCAG 4.1.3",["S3"]),
+C("ACC","Let password managers work","Never block pasting into password fields.","Users shouldn't have to remember or retype a password.",null,null,"WCAG 3.3.8",["S3"]),
+C("ACC","Idioms and slang exclude","Choose literal words. Non-native speakers and translators struggle with figures of speech.","Idioms can't be understood from their words (“spill the beans”).","Your plan is saved","You're all set to crush your goals!","Ben-David",["S3","S7","S9"]),
+C("ACC","Write “and”, not “&”","Spell out “and”. Keep symbols such as &, / and + out of running text.","Symbols are harder to read for people with dyslexia or low literacy, and screen readers announce them inconsistently. Keep an ampersand only when it is part of a brand name.","Accounts and cards","Accounts & cards","GOV.UK style guide; course principle",["S2","S3"]),
+C("ACC","Plain versions of legal text","The binding text may have to stay. Add a plain summary next to it.","Legal approves the summary, it must not contradict the binding text, and it says which version applies.",null,null,"Course principle; Scope, plain English",["S3","S4"]),
+
+C("VTE","Voice fits the audience","Design the voice for the audience the business wants to reach, not for the team's taste.","A strong voice is recognisable and sets the brand apart, like Surreal cereals' bold humour. But it must fit the audience and the stakes, and still work in an error message.",null,null,"Course principle",["S5"]),
+C("VTE","Write a voice guide","Start with “We are… / We are not…”, make a choice and stick to it. Then document words, person, tense, analogies, jargon and humour.","Start from how users should perceive the brand. Traits every product could claim (friendly, clear, respectful) are not a voice. Without a guide, every writer invents the voice again.","We are straight about money, not preachy. We are on your side, not an institution protecting itself.","We are friendly, clear and respectful.","Course principle; Mailchimp Content Style Guide",["S5"]),
+C("STR","Build the style guide in steps","Outline, collect what exists, choose the technical parts, then create the voice and tone. Keep it alive.","Choose what already exists before inventing: align to the most common usage in the product. Voice and tone are the hard part, and usually sections 1 and 2.",null,null,"Ben-David, chapter on style guides",["S5"]),
+C("STR","Keep the style guide alive","Give the guide one owner, one home, a change process and a changelog. Review it regularly.","New markets, features, regulation and test results all change how you write. A guide nobody maintains stops being used.","Owner: content design lead. Next review: January. Propose a change: form in the design system.",null,"Course principle",["S4","S5"]),
+C("VTE","Voice stays, tone adapts","Voice is who you are: it stays the same. Tone is how you speak in the moment: it changes with the context and the user's emotional state.","The same person speaks differently at a party and at a funeral. Set the tone with four dimensions: funny–serious, formal–casual, respectful–irreverent, enthusiastic–matter-of-fact.","Goal reached: “You saved €500 for your trip.” Security alert: “New sign-in from Lyon. Wasn't you? Secure your account.”","Security alert: “Heads up! 👀 Someone's been busy logging in!”","NN/g, Four Dimensions of Tone of Voice",["S5"]),
+C("VTE","AI should sound easy, not human","Make conversational interfaces easy to use, but never pretend the AI is a person.","Human-sounding AI invites over-trust and over-sharing. Say it is an AI, claim no feelings, be honest about limits, and always offer a person. In the EU, the AI Act (art. 50) requires telling people they are talking to an AI.","I'm Budeezy's AI assistant. I can explain your spending, but I can't give financial advice. Want to talk to our team?","Hi, I'm Emma! 😊 I totally understand how you feel, I've been there too.","NN/g, 4 Degrees of Anthropomorphism of Generative AI; EU AI Act art. 50",["S5"]),
+C("VTE","No dark patterns","No confirmshaming, trick wording or pre-ticked consent.","In the EU, the Digital Services Act bans dark patterns on online platforms.","No thanks","No thanks, I don't like saving money","deceptive.design; DSA art. 25",["S5"]),
+C("VTE","Leaving is as easy as joining","One retention offer, declined in one tap, with a neutral label.","In Germany, online contracts need a clearly labelled cancellation button.","Continue cancelling","I'll stay poor, thanks","§312k BGB; Self-Study 2",["S5"]),
+
+C("STR","Learn from the experts first","You can't simplify what you don't understand.","Business experts teach the vocabulary, then check that the plain version is still accurate.",null,null,"Course principle",["S4","S7"]),
+C("STR","AI drafts, humans decide","Use generative AI for drafts, variants and checks. Keep voice, tone and final decisions human.","AI is fast at variants and rewrites, but drifts to generic copy, can invent facts and doesn't know your users or your legal context. A good prompt is writing with intent: audience, context, limits, voice chart, examples.","Prompt: 5 button labels, max. 20 characters, for a failed payment, in the Budeezy voice (chart attached), second person, no emoji.","Prompt: write a better button.","Course principle",["S2","S6"]),
+C("STR","Test with a hypothesis","If we change X, Y will change, because Z.","A hypothesis tells you what to measure and what you learned, win or lose.",null,null,"Session 6",["S6"]),
+C("STR","Don't stop tests early","Decide the sample size before you start.","Checking results as they come in (“peeking”) inflates false wins.",null,null,"Evan Miller, How Not To Run an A/B Test",["S6"]),
+C("STR","Measure what users achieve","Task completion, errors and support contacts, not only clicks.","Clicks show interest. Completion shows the words worked.",null,null,"HEART framework",["S6"]),
+
+C("AUD","Know which jargon you use","Terms of art can be necessary. Internal jargon and buzzwords rarely are.","“Collateral” may be required. Your team's nickname for a feature never is.",null,null,"Session 7",["S7"]),
+C("AUD","Jargon depends on the audience","Precise terms help experts and block novices. Plain term first, expert term in brackets.","The same marketplace may serve a private banker and a first-time investor.","Yearly return (IRR)","IRR","Session 7",["S7"]),
+C("AUD","Explain the new with the known","When the category is new, bridge from what users already know.","In finance, an analogy must never make a risk look smaller.",null,null,"Session 7; Moore, Crossing the Chasm",["S7"]),
+C("AUD","Metaphors borrow mental models","Cart, folder and wallet work because users already know them.","Check that users know the thing you compare to.",null,"Your spending journey","Ben-David; Session 7",["S7"]),
+
+C("GLB","No sentence fragments","Write one string with a variable, never pieces glued together.","Word order changes between languages.","You'll keep Plus until {endDate}.","“You'll keep Plus until” + date + “.”","Self-Study 2; Session 9",["S5","S9"]),
+C("GLB","Plan for plurals","Flag every string with a number so developers use plural rules.","Arabic has six plural forms. English has two.","{count, plural, one {# day left} other {# days left}}",null,"Unicode CLDR; ICU MessageFormat",["S9"]),
+C("GLB","Leave room to grow","German and French text is often 20–35% longer than English.","A button that fits in English may break the layout in German.",null,null,"W3C, Text size in translation",["S9"]),
+C("GLB","Frontloading depends on the language","Brief translators on the intent, not the English word order.","Arabic and Hebrew start on the right. German CTAs put the modifier first (“Jetzt bewerben”).",null,null,"Session 9",["S9"]),
+C("GLB","Voice travels, jokes get rewritten","Keep who you are in every market. Adapt how you say it: formality, directness and humour. Transcreate playful copy instead of translating it.","A literal translation of a joke loses its playfulness or sends a different message. Slack's loading message “You look nice today” became “We are here to help” in French.",null,null,"Slack, How we localize Slack (2018)",["S8","S9"]),
+C("GLB","Colours and symbols carry culture","Check what colours and symbols mean in each market.","On mainland Chinese stock markets, red means up. In Japan, ○ often means correct and × wrong.",null,null,"Session 8",["S8"]),
+C("GLB","Choose a form of address","Tu or vous, du or Sie, a gendered “you” in Arabic: decide per market, then keep it.","Mixing forms of address reads as a translation error.",null,null,"Sessions 8–9",["S8","S9"]),
+];
+
+const RES = {
+"#1 Visibility of system status": {
+"title": "Visibility of System Status (Usability Heuristic #1)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/visibility-system-status/"
+},
+"#2 Match the real world": {
+"title": "Match Between the System and the Real World (Usability Heuristic #2)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/match-system-real-world/"
+},
+"#3 User control and freedom": {
+"title": "User Control and Freedom (Usability Heuristic #3)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/user-control-and-freedom/"
+},
+"#4 Consistency and standards": {
+"title": "Maintain Consistency and Adhere to Standards (Usability Heuristic #4)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/consistency-and-standards/"
+},
+"#5 Error prevention": {
+"title": "Preventing User Errors: Avoiding Unconscious Slips",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/slips/"
+},
+"#6 Recognition rather than recall": {
+"title": "Memory Recognition and Recall in User Interfaces",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/recognition-and-recall/"
+},
+"#7 Flexibility and efficiency": {
+"title": "Flexibility and Efficiency of Use (Usability Heuristic #7)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/flexibility-efficiency-heuristic/"
+},
+"#8 Aesthetic and minimalist design": {
+"title": "Aesthetic and Minimalist Design (Usability Heuristic #8)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/aesthetic-minimalist-design/"
+},
+"#9 Help users recover from errors": {
+"title": "Error-Message Guidelines",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/error-message-guidelines/"
+},
+"#10 Help and documentation": {
+"title": "Help and Documentation (Usability Heuristic #10)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/help-and-documentation/"
+},
+"Product words aren't marketing words": {
+"title": "UX Writing: Study Guide",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/ux-writing-study-guide/"
+},
+"It's this AND that": {
+"title": "Customer Journey Maps: When and How to Create Them",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/customer-journey-mapping/"
+},
+"Design with intent": {
+"title": "User Experience Design (the UX honeycomb)",
+"by": "Peter Morville, Semantic Studios",
+"url": "https://semanticstudios.com/user_experience_design/"
+},
+"Best practices serve the experience": {
+"title": "The Design of Everyday Things (book, revised edition 2013)",
+"by": "Don Norman, Basic Books",
+"url": null
+},
+"Friction on purpose": {
+"title": "Designing for Friction and Flow in Customer Journeys (video)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/videos/friction-flow-customer-journeys/"
+},
+"Words are cheap to test": {
+"title": "Testing Content with Users",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/testing-content-websites/"
+},
+"Clear, concise, helpful": {
+"title": "Top 10 tips for Microsoft style and voice",
+"by": "Microsoft Writing Style Guide",
+"url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+},
+"Strip it back": {
+"title": "Cringeworthy Words to Cut from Your Online Copy",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/cringeworthy-words/"
+},
+"Frontload what matters now": {
+"title": "First 2 Words: A Signal for the Scanning Eye",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/"
+},
+"Message first, modifier after": {
+"title": "Inverted Pyramid: Writing for Comprehension",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/inverted-pyramid/"
+},
+"Let the title carry the context": {
+"title": "Microcopy: The Complete Guide (book, 2017)",
+"by": "Kinneret Yifrah, Nemala",
+"url": null
+},
+"Write from the user's side": {
+"title": "Writing to Attract Readers: User-centric vs. Maker-centric Language",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/user-centric-language/"
+},
+"Say it positively": {
+"title": "Checkboxes: Design Guidelines (positive wording)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/checkboxes-design-guidelines/"
+},
+"Repeated words belong higher up": {
+"title": "UI Copy: UX Guidelines for Command Names and Keyboard Shortcuts",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/ui-copy/"
+},
+"Make white space count": {
+"title": "Understanding Success Criterion 1.4.12: Text Spacing",
+"by": "W3C, WCAG 2.2",
+"url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
+},
+"Users read what they came for": {
+"title": "How Little Do Users Read?",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/how-little-do-users-read/"
+},
+"Follow the thought process": {
+"title": "How to Make Sense of Any Mess (book, 2014)",
+"by": "Abby Covert",
+"url": null
+},
+"Disclose progressively": {
+"title": "Progressive Disclosure",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/progressive-disclosure/"
+},
+"Plain language is an outcome": {
+"title": "The ISO plain language standard",
+"by": "International Plain Language Federation",
+"url": "https://www.iplfederation.org/iso-standard/"
+},
+"Respect working memory": {
+"title": "Working Memory and External Memory",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/working-memory-external-memory/"
+},
+"One word per thing": {
+"title": "Maintain Consistency and Adhere to Standards (Usability Heuristic #4)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/consistency-and-standards/"
+},
+"Sets share a structure": {
+"title": "Lists (parallel structure)",
+"by": "Microsoft Writing Style Guide",
+"url": "https://learn.microsoft.com/en-us/style-guide/scannable-content/lists"
+},
+"Decide once, keep it": {
+"title": "Capitalization",
+"by": "Microsoft Writing Style Guide",
+"url": "https://learn.microsoft.com/en-us/style-guide/capitalization"
+},
+"Follow conventions": {
+"title": "Jakob's Law",
+"by": "Jon Yablonski, Laws of UX",
+"url": "https://lawsofux.com/jakobs-law/"
+},
+"CTAs lead forward": {
+"title": "UX writing best practices",
+"by": "Material Design 3 (Google)",
+"url": "https://m3.material.io/foundations/content-design/style-guide/ux-writing-best-practices"
+},
+"Buttons start with a verb": {
+"title": "Writing",
+"by": "Apple Human Interface Guidelines",
+"url": "https://developer.apple.com/design/human-interface-guidelines/writing"
+},
+"Links make sense alone": {
+"title": "Better Link Labels: 4Ss for Encouraging Clicks",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/better-link-labels/"
+},
+"Labels stay visible": {
+"title": "Placeholders in Form Fields Are Harmful",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/form-design-placeholders/"
+},
+"Errors fix, they don't blame": {
+"title": "Error-Message Guidelines",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/error-message-guidelines/"
+},
+"Empty states guide": {
+"title": "Designing Empty States in Complex Applications",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/empty-state-interface-design/"
+},
+"Confirm only what can't be undone": {
+"title": "Confirmation Dialogs Can Prevent User Errors",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/confirmation-dialog/"
+},
+"Write for every device": {
+"title": "Describing interactions with the UI",
+"by": "Microsoft Writing Style Guide",
+"url": "https://learn.microsoft.com/en-us/style-guide/procedures-instructions/describing-interactions-with-ui"
+},
+"Give each image a job": {
+"title": "An alt Decision Tree",
+"by": "W3C Web Accessibility Initiative",
+"url": "https://www.w3.org/WAI/tutorials/images/decision-tree/"
+},
+"Never colour alone": {
+"title": "Understanding Success Criterion 1.4.1: Use of Color",
+"by": "W3C, WCAG 2.2",
+"url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+},
+"Go easy on ALL CAPS": {
+"title": "A to Z style guide (Capitals)",
+"by": "GOV.UK",
+"url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/"
+},
+"Emoji are read aloud": {
+"title": "How do people with vision impairments use emoji?",
+"by": "Perkins School for the Blind",
+"url": "https://www.perkins.org/resource/how-do-people-vision-impairments-use-emoji/"
+},
+"Every gesture has an alternative": {
+"title": "Understanding Success Criterion 2.5.1: Pointer Gestures",
+"by": "W3C, WCAG 2.2",
+"url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html"
+},
+"Visible label in the accessible name": {
+"title": "Understanding Success Criterion 2.5.3: Label in Name",
+"by": "W3C, WCAG 2.2",
+"url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+},
+"Announce status messages": {
+"title": "Understanding Success Criterion 4.1.3: Status Messages",
+"by": "W3C, WCAG 2.2",
+"url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+},
+"Let password managers work": {
+"title": "Understanding Success Criterion 3.3.8: Accessible Authentication (Minimum)",
+"by": "W3C, WCAG 2.2",
+"url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+},
+"Idioms and slang exclude": {
+"title": "Understanding Success Criterion 3.1.3: Unusual Words",
+"by": "W3C, WCAG 2.2",
+"url": "https://www.w3.org/WAI/WCAG22/Understanding/unusual-words.html"
+},
+"Write “and”, not “&”": {
+"title": "A to Z style guide (Ampersand)",
+"by": "GOV.UK",
+"url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/"
+},
+"Plain versions of legal text": {
+"title": "Plain language guide series",
+"by": "Digital.gov (US General Services Administration)",
+"url": "https://digital.gov/guides/plain-language"
+},
+"Voice fits the audience": {
+"title": "Strategic Writing for UX (book, 2019): the voice chart",
+"by": "Torrey Podmajersky, O'Reilly",
+"url": null
+},
+"Write a voice guide": {
+"title": "Voice and Tone",
+"by": "Mailchimp Content Style Guide",
+"url": "https://styleguide.mailchimp.com/voice-and-tone/"
+},
+"Build the style guide in steps": {
+"title": "Content Design (book, 2017)",
+"by": "Sarah Richards, Content Design London",
+"url": null
+},
+"Keep the style guide alive": {
+"title": "Content Strategy for the Web (book, 2nd edition 2012): governance",
+"by": "Kristina Halvorson and Melissa Rach, New Riders",
+"url": null
+},
+"Voice stays, tone adapts": {
+"title": "The Four Dimensions of Tone of Voice",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/tone-of-voice-dimensions/"
+},
+"AI should sound easy, not human": {
+"title": "The 4 Degrees of Anthropomorphism of Generative AI",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/anthropomorphism/"
+},
+"No dark patterns": {
+"title": "Confirmshaming",
+"by": "Harry Brignull, Deceptive Patterns",
+"url": "https://deceptive.design/types/confirmshaming/"
+},
+"Leaving is as easy as joining": {
+"title": "§ 312k BGB: cancellation button for consumer contracts (in German)",
+"by": "German Federal Ministry of Justice",
+"url": "https://www.gesetze-im-internet.de/bgb/__312k.html"
+},
+"Learn from the experts first": {
+"title": "Plain Language Is for Everyone, Even Experts",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/plain-language-experts/"
+},
+"AI drafts, humans decide": {
+"title": "CARE: Structure for Crafting AI Prompts",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/careful-prompts/"
+},
+"Test with a hypothesis": {
+"title": "Trustworthy Online Controlled Experiments (book, 2020)",
+"by": "Ron Kohavi, Diane Tang and Ya Xu, Cambridge University Press",
+"url": null
+},
+"Don't stop tests early": {
+"title": "How Not To Run an A/B Test",
+"by": "Evan Miller",
+"url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+},
+"Measure what users achieve": {
+"title": "Measuring the User Experience on a Large Scale (the HEART framework)",
+"by": "Kerry Rodden, Hilary Hutchinson and Xin Fu, Google",
+"url": "https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/"
+},
+"Know which jargon you use": {
+"title": "Technical Jargon",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/technical-jargon/"
+},
+"Jargon depends on the audience": {
+"title": "UX Writing: FAQs from Practitioners (mixed audiences)",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/ux-writing-faqs/"
+},
+"Explain the new with the known": {
+"title": "Crossing the Chasm (book, 3rd edition 2014)",
+"by": "Geoffrey A. Moore, HarperBusiness",
+"url": null
+},
+"Metaphors borrow mental models": {
+"title": "Mental Models and User Experience Design",
+"by": "Nielsen Norman Group",
+"url": "https://www.nngroup.com/articles/mental-models/"
+},
+"No sentence fragments": {
+"title": "Formatting Messages (MessageFormat)",
+"by": "ICU Documentation, Unicode",
+"url": "https://unicode-org.github.io/icu/userguide/format_parse/messages/"
+},
+"Plan for plurals": {
+"title": "Plural Rules",
+"by": "Unicode CLDR",
+"url": "https://cldr.unicode.org/index/cldr-spec/plural-rules"
+},
+"Leave room to grow": {
+"title": "Text size in translation",
+"by": "W3C Internationalization",
+"url": "https://www.w3.org/International/articles/article-text-size"
+},
+"Frontloading depends on the language": {
+"title": "Structural markup and right-to-left text in HTML",
+"by": "W3C Internationalization",
+"url": "https://www.w3.org/International/questions/qa-html-dir"
+},
+"Voice travels, jokes get rewritten": {
+"title": "How we localize Slack",
+"by": "Slack",
+"url": "https://slack.com/blog/collaboration/how-we-localize-slack"
+},
+"Colours and symbols carry culture": {
+"title": "Colours in Cultures",
+"by": "David McCandless, Information is Beautiful",
+"url": "https://informationisbeautiful.net/visualizations/colours-in-cultures/"
+},
+"Choose a form of address": {
+"title": "Microsoft Localization Style Guides (one per language)",
+"by": "Microsoft",
+"url": "https://learn.microsoft.com/en-us/globalization/reference/microsoft-style-guides"
+}
+};
+CARDS.forEach(c=>{c.res=RES[c.title];});
+// number each card within its theme
+const counters = {};
+CARDS.forEach(c=>{counters[c.t]=(counters[c.t]||0)+1; c.n=counters[c.t]; c.m=[...new Set(c.s.map(x=>Math.ceil(Number(x.slice(1))/3)))];});
+
+const $ = s=>document.querySelector(s);
+const grid=$("#grid"), q=$("#q"), mod=$("#mod"), themesEl=$("#themes"), countEl=$("#count"), emptyEl=$("#empty"), expandBtn=$("#expand");
+let theme="";
+const esc = s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+
+function chip(key,label,n){
+  const b=document.createElement("button");
+  b.type="button"; b.className="chip"; b.dataset.key=key;
+  b.setAttribute("aria-pressed", key===theme ? "true":"false");
+  b.innerHTML=`${esc(label)}<span class="n">${n}</span>`;
+  b.addEventListener("click",()=>{theme=key; save(); renderChips(); render();});
+  return b;
+}
+function renderChips(){
+  themesEl.innerHTML="";
+  themesEl.append(chip("","All",CARDS.length));
+  Object.entries(THEMES).forEach(([k,v])=>themesEl.append(chip(k,v,CARDS.filter(c=>c.t===k).length)));
+}
+function cardHTML(c,i){
+  const id=`d${i}`;
+  const ex = (c.dos?`<div class="ex do"><span class="lbl">Do</span><q>${esc(c.dos)}</q></div>`:"") +
+             (c.dont?`<div class="ex dont"><span class="lbl">Don't</span><q>${esc(c.dont)}</q></div>`:"");
+  return `<article class="card">
+    <div class="meta"><span class="code">${esc(THEMES[c.t])}<b>#${c.n}</b></span><span class="sess">${c.m.map(x=>`<span>Module ${x}</span>`).join("")}</span></div>
+    <h2>${esc(c.title)}</h2>
+    <p class="rule">${esc(c.rule)}</p>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="${id}"><span class="ch" aria-hidden="true">▸</span>Why and examples</button>
+    <div class="detail" id="${id}" hidden>
+      <p><span class="lbl">Why</span>${esc(c.why)}</p>
+      ${ex}
+      <p class="src"><span class="lbl">Source</span>${esc(c.src)}</p>
+      ${c.res?`<p class="more"><span class="lbl">Read more</span>${c.res.url?`<a href="${esc(c.res.url)}" target="_blank" rel="noopener">${esc(c.res.title)}</a>`:`<cite>${esc(c.res.title)}</cite>`}<span class="by">${esc(c.res.by)}</span></p>`:""}
+    </div>
+  </article>`;
+}
+function render(){
+  const term=q.value.trim().toLowerCase(), m=mod.value;
+  const list=CARDS.map((c,i)=>({c,i})).filter(({c})=>{
+    if(theme && c.t!==theme) return false;
+    if(m && !c.m.includes(Number(m))) return false;
+    if(term){
+      const hay=[c.title,c.rule,c.why,c.dos,c.dont,c.src,THEMES[c.t],c.res&&c.res.title,c.res&&c.res.by].join(" ").toLowerCase();
+      if(!hay.includes(term)) return false;
+    }
+    return true;
+  });
+  grid.innerHTML=list.map(({c,i})=>cardHTML(c,i)).join("");
+  emptyEl.hidden=list.length>0;
+  countEl.textContent=`${list.length} of ${CARDS.length} cards`;
+  expandBtn.textContent="Open all cards";
+}
+grid.addEventListener("click",e=>{
+  const b=e.target.closest(".toggle"); if(!b) return;
+  const open=b.getAttribute("aria-expanded")==="true";
+  b.setAttribute("aria-expanded",String(!open));
+  document.getElementById(b.getAttribute("aria-controls")).hidden=open;
+});
+expandBtn.addEventListener("click",()=>{
+  const btns=[...grid.querySelectorAll(".toggle")];
+  const openAll=expandBtn.textContent.startsWith("Open");
+  btns.forEach(b=>{b.setAttribute("aria-expanded",String(openAll)); document.getElementById(b.getAttribute("aria-controls")).hidden=!openAll;});
+  expandBtn.textContent=openAll?"Close all cards":"Open all cards";
+});
+$("#reset").addEventListener("click",()=>{q.value="";mod.value="";theme="";save();renderChips();render();});
+q.addEventListener("input",render);
+mod.addEventListener("change",()=>{save();render();});
+
+function save(){try{localStorage.setItem("uxcards",JSON.stringify({theme,mod:mod.value}));}catch(e){}}
+try{const st=JSON.parse(localStorage.getItem("uxcards")||"{}"); if(st.theme in THEMES) theme=st.theme; if(["1","2","3"].includes(st.mod)) mod.value=st.mod;}catch(e){}
+renderChips(); render();
+</script>
+</body>
+</html>

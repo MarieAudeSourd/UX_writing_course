@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1200" height="600" fill="#fffcf8"/>
+<rect x="140" y="40" width="26" height="26" rx="5" fill="#6700bf"/><text x="176" y="61" font-size="22" fill="#2a1f33">Effort the task needs</text>
+<rect x="470" y="40" width="26" height="26" rx="5" fill="#fde3ef" stroke="#e3036f" stroke-width="2"/><text x="506" y="61" font-size="22" fill="#2a1f33">Extra effort added by unclear copy: UX writing removes it</text>
+<line x1="100" y1="215" x2="1100" y2="215" stroke="#e3036f" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="1100" y="200" text-anchor="end" font-size="22" font-weight="700" fill="#e3036f">Limit of working memory</text>
+<g font-size="21" font-weight="700" text-anchor="middle">
+<rect x="140" y="430" width="380" height="90" rx="12" fill="#6700bf"/><text x="330" y="482" fill="#ffffff">The task: choose a budget</text>
+<rect x="140" y="350" width="380" height="74" rx="12" fill="#fde3ef" stroke="#e3036f" stroke-width="2"/><text x="330" y="394" fill="#e3036f">Decode jargon</text>
+<rect x="140" y="270" width="380" height="74" rx="12" fill="#fde3ef" stroke="#e3036f" stroke-width="2"/><text x="330" y="314" fill="#e3036f">Recall a rule from the last screen</text>
+<rect x="140" y="190" width="380" height="74" rx="12" fill="#fde3ef" stroke="#e3036f" stroke-width="2"/><text x="330" y="234" fill="#e3036f">Guess what the button does</text>
+<rect x="680" y="430" width="380" height="90" rx="12" fill="#6700bf"/><text x="870" y="482" fill="#ffffff">The task: choose a budget</text>
+</g>
+<text x="330" y="170" text-anchor="middle" font-size="24" font-weight="800" fill="#e3036f">Overload</text>
+<text x="870" y="335" text-anchor="middle" font-size="24" font-style="italic" fill="#6700bf">Room to think</text>
+<text x="330" y="570" text-anchor="middle" font-size="32" font-weight="800" fill="#6700bf">Unclear copy</text>
+<text x="870" y="570" text-anchor="middle" font-size="32" font-weight="800" fill="#6700bf">Clear copy</text>
+</svg>

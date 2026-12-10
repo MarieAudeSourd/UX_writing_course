@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Heuristics for Writers</title>
+<style>
+@page { size: 297mm 420mm; margin: 0; }
+@media print { body { zoom: 0.94; } }
+:root { --cream:#fffcf8; --violet:#6700bf; --concept:#9227ee; --magenta:#e3036f; --coral:#fb3463; --ink:#2a1f33; --muted:#6b5c78; --line:#eadff2; --lilac:#f4ecfb; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1190px; height: 1684px; background: var(--cream); color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; padding: 56px 60px 40px; display: flex; flex-direction: column; gap: 24px; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+header { display: grid; gap: 10px; }
+.eyebrow { margin: 0; color: var(--magenta); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 18px; }
+h1 { margin: 0; color: var(--violet); font-size: 58px; line-height: 1.02; font-weight: 800; letter-spacing: -.01em; }
+.sub { margin: 0; color: var(--muted); font-size: 21px; max-width: 900px; line-height: 1.4; }
+.grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); grid-auto-flow: column; gap: 18px 26px; }
+.card { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 18px 22px; display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; align-content: start; }
+.num { width: 52px; height: 52px; border-radius: 50%; background: var(--violet); color: #fff; font-weight: 800; font-size: 24px; display: grid; place-items: center; grid-row: span 4; }
+.rule { margin: 0; color: var(--violet); font-size: 29px; font-weight: 800; line-height: 1.1; }
+.name { margin: 4px 0 8px; color: var(--muted); font-size: 15px; font-style: italic; }
+.why { margin: 0 0 12px; color: var(--magenta); font-size: 18.5px; line-height: 1.35; }
+.ex { margin: 0; display: grid; gap: 6px; font-size: 17px; line-height: 1.3; }
+.ex div { display: grid; grid-template-columns: 26px 1fr; }
+.ex .no { color: var(--muted); }
+.ex .no b { color: var(--magenta); }
+.ex .yes { color: var(--ink); font-weight: 700; }
+.ex .yes b { color: var(--violet); }
+footer { display: flex; justify-content: space-between; gap: 30px; color: var(--violet); font-size: 15px; line-height: 1.4; border-top: 2px solid var(--line); padding-top: 14px; }
+footer p { margin: 0; }
+footer .c { font-weight: 700; white-space: nowrap; }
+</style></head>
+<body>
+<header>
+  <p class="eyebrow">UX writing · ETIB, USJ</p>
+  <h1>The 10 usability heuristics,<br>for writers</h1>
+  <p class="sub">Jakob Nielsen's 10 rules of thumb. Examples from Budeezy, a fictional budgeting app.</p>
+</header>
+
+<main class="grid">
+  <section class="card"><div class="num">1</div>
+    <h2 class="rule">Say what's happening</h2><p class="name">Visibility of system status</p>
+    <p class="why">Tell users what the app is doing, and what just happened.</p>
+    <div class="ex"><div class="no"><b>✗</b>“Please wait”</div><div class="yes"><b>✓</b>“Connecting to your bank. This takes about 30 seconds.”</div></div>
+  </section>
+  <section class="card"><div class="num">2</div>
+    <h2 class="rule">Use their words</h2><p class="name">Match between the system and the real world</p>
+    <p class="why">Use the everyday words users already know, not the team's internal names.</p>
+    <div class="ex"><div class="no"><b>✗</b>“Spending envelopes”</div><div class="yes"><b>✓</b>“Budgets”</div></div>
+  </section>
+  <section class="card"><div class="num">3</div>
+    <h2 class="rule">Show the way out</h2><p class="name">User control and freedom</p>
+    <p class="why">Make undo, cancel and back easy to find, with clear labels.</p>
+    <div class="ex"><div class="no"><b>✗</b>“Budget deleted.”</div><div class="yes"><b>✓</b>“Budget deleted.” + an “Undo” button</div></div>
+  </section>
+  <section class="card"><div class="num">4</div>
+    <h2 class="rule">Same thing, same word</h2><p class="name">Consistency and standards</p>
+    <p class="why">Pick one word for each thing and action, and keep it everywhere.</p>
+    <div class="ex"><div class="no"><b>✗</b>“Delete”, “Remove” and “Erase”</div><div class="yes"><b>✓</b>“Delete”, on every screen</div></div>
+  </section>
+  <section class="card"><div class="num">5</div>
+    <h2 class="rule">Warn before it goes wrong</h2><p class="name">Error prevention</p>
+    <p class="why">Give the rule before users act, not after they fail.</p>
+    <div class="ex"><div class="no"><b>✗</b>“Invalid password”, after they submit</div><div class="yes"><b>✓</b>“Use at least 8 characters”, before they type</div></div>
+  </section>
+  <section class="card"><div class="num">6</div>
+    <h2 class="rule">Don't make them remember</h2><p class="name">Recognition rather than recall</p>
+    <p class="why">Repeat the information users need on the screen where they need it.</p>
+    <div class="ex"><div class="no"><b>✗</b>“Enter the code we sent”</div><div class="yes"><b>✓</b>“Enter the code we sent to s•••@mail.com”</div></div>
+  </section>
+  <section class="card"><div class="num">7</div>
+    <h2 class="rule">Offer a shortcut</h2><p class="name">Flexibility and efficiency of use</p>
+    <p class="why">Let regular users skip steps they repeat, without confusing new users.</p>
+    <div class="ex"><div class="no"><b>✗</b>Typing the same amount every month</div><div class="yes"><b>✓</b>“Use last month's amount (€400)”</div></div>
+  </section>
+  <section class="card"><div class="num">8</div>
+    <h2 class="rule">Cut what doesn't help</h2><p class="name">Aesthetic and minimalist design</p>
+    <p class="why">Every extra word competes with the one that matters.</p>
+    <div class="ex"><div class="no"><b>✗</b>“Click here to begin connecting your bank account”</div><div class="yes"><b>✓</b>“Connect a bank”</div></div>
+  </section>
+  <section class="card"><div class="num">9</div>
+    <h2 class="rule">Say what went wrong, and the fix</h2><p class="name">Help users recognise, diagnose and recover from errors</p>
+    <p class="why">Name the problem in plain words and give the next step. No codes, no blame.</p>
+    <div class="ex"><div class="no"><b>✗</b>“Error 402”</div><div class="yes"><b>✓</b>“This card has expired. Add another card.”</div></div>
+  </section>
+  <section class="card"><div class="num">10</div>
+    <h2 class="rule">Help where it's needed</h2><p class="name">Help and documentation</p>
+    <p class="why">Keep help short, about the task, and next to it.</p>
+    <div class="ex"><div class="no"><b>✗</b>A help centre users have to search</div><div class="yes"><b>✓</b>“Why do we need this?” next to the field</div></div>
+  </section>
+</main>
+
+<footer>
+  <p>Source: Jakob Nielsen, 10 Usability Heuristics for User Interface Design, Nielsen Norman Group (nngroup.com/articles/ten-usability-heuristics/). Plain-language rules and examples by Marie-Aude Sourd.</p>
+  <p class="c">© 2026 Marie-Aude Sourd, User Wizard</p>
+</footer>
+</body></html>

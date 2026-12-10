@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1200" height="600" fill="#fffcf8"/>
+<rect x="60" y="70" width="470" height="250" rx="22" fill="#ffffff" stroke="#e7dcf0" stroke-width="2.5"/>
+<rect x="85" y="92" width="100" height="34" rx="17" fill="#f4ecfb"/><text x="135" y="115" text-anchor="middle" font-size="18" font-weight="700" fill="#6b5c78">Before</text>
+<g font-size="23" fill="#6b5c78"><text x="85" y="172">Your request has been successfully</text><text x="85" y="204">submitted and will be processed</text><text x="85" y="236">in due course.</text></g>
+<text x="85" y="292" font-size="18" font-style="italic" fill="#e3036f">Who does what? By when?</text>
+<path d="M550 195 H610" stroke="#6700bf" stroke-width="4"/><path d="M626 195 l-20 -11 v22 z" fill="#6700bf"/>
+<rect x="660" y="70" width="480" height="250" rx="22" fill="#ffffff" stroke="#6700bf" stroke-width="3"/>
+<rect x="685" y="92" width="100" height="34" rx="17" fill="#6700bf"/><text x="735" y="115" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">After</text>
+<g font-size="30" font-weight="800" fill="#6700bf"><text x="685" y="185">We got your request.</text><text x="685" y="225">We'll reply within 2 days.</text></g>
+<text x="685" y="292" font-size="18" font-style="italic" fill="#e3036f">Active voice · one idea per sentence · numerals</text>
+<g font-size="28" font-weight="800" text-anchor="middle">
+<rect x="150" y="380" width="260" height="64" rx="32" fill="#f4ecfb"/><text x="280" y="422" fill="#6700bf">✓ Find it</text>
+<rect x="470" y="380" width="260" height="64" rx="32" fill="#f4ecfb"/><text x="600" y="422" fill="#6700bf">✓ Understand it</text>
+<rect x="790" y="380" width="260" height="64" rx="32" fill="#f4ecfb"/><text x="920" y="422" fill="#6700bf">✓ Use it</text>
+</g>
+<text x="600" y="530" text-anchor="middle" font-size="34" font-weight="800" fill="#6700bf">Plain language: readers find it, understand it and use it</text>
+</svg>

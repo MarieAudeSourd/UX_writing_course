@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microcopy Recap Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: one reading column; each question is a card; answers lock and explain in place. Colours follow the course CI. */
+:root {
+  --bg: #fffcf8;
+  --surface: #ffffff;
+  --line: #eadff2;
+  --title: #6700bf;
+  --concept: #9227ee;
+  --text: #2a1f33;
+  --muted: #6b5c78;
+  --accent: #e3036f;
+  --ok: #1f7a4a;
+  --ok-bg: #e8f5ee;
+  --bad: #b8104a;
+  --bad-bg: #fde8ef;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17111d; --surface: #211829; --line: #3a2c47; --title: #c79bff; --concept: #d1aaff;
+    --text: #f1eaf6; --muted: #b5a6c2; --accent: #ff5fa2; --ok: #6fd69e; --ok-bg: #173327;
+    --bad: #ff7aa8; --bad-bg: #3a1726; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17111d; --surface: #211829; --line: #3a2c47; --title: #c79bff; --concept: #d1aaff;
+  --text: #f1eaf6; --muted: #b5a6c2; --accent: #ff5fa2; --ok: #6fd69e; --ok-bg: #173327;
+  --bad: #ff7aa8; --bad-bg: #3a1726; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 42rem; margin: 0 auto; padding-block: 2.5rem 3rem; display: grid; gap: 1.5rem; }
+header { display: grid; gap: .5rem; }
+.eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0; }
+h1 { font-family: var(--font-display); font-weight: 800; color: var(--title); font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.1; margin: 0; text-wrap: balance; }
+.intro { margin: 0; color: var(--muted); max-width: 36rem; }
+.score {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem;
+  font-variant-numeric: tabular-nums; color: var(--muted); font-size: .95rem;
+  border-top: 1px solid var(--line); padding-top: .75rem;
+}
+.score strong { color: var(--title); font-size: 1.15rem; }
+ol.questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; display: grid; gap: .9rem; }
+.q-num { font-family: var(--font-display); font-weight: 600; color: var(--accent); font-size: .9rem; margin: 0; }
+.context { margin: 0; color: var(--muted); }
+.string { margin: 0; padding: .6rem .8rem; border-left: 3px solid var(--concept); background: var(--bg); border-radius: 0 6px 6px 0; font-weight: 700; color: var(--text); }
+.ask { margin: 0; font-weight: 700; color: var(--title); }
+.options { display: grid; gap: .5rem; }
+.opt {
+  font: inherit; text-align: left; color: var(--text); background: var(--bg);
+  border: 1.5px solid var(--line); border-radius: 8px; padding: .65rem .8rem;
+  display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; min-width: 0;
+}
+.opt:hover:not(:disabled) { border-color: var(--concept); }
+.opt:focus-visible { outline: 3px solid var(--concept); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opt .letter { font-weight: 700; color: var(--concept); flex: none; width: 1.2rem; }
+.opt .label { flex: 1; min-width: 0; }
+.opt .tag { flex: none; font-size: .8rem; font-weight: 700; }
+.opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+.opt.correct .tag, .opt.correct .letter { color: var(--ok); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.wrong .tag, .opt.wrong .letter { color: var(--bad); }
+.opt.dim { opacity: .55; }
+.feedback { margin: 0; display: grid; gap: .3rem; }
+.feedback:empty { display: none; }
+.verdict { font-weight: 700; margin: 0; }
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+.why { margin: 0; }
+.why b { color: var(--concept); }
+.source { margin: 0; font-size: .85rem; color: var(--muted); }
+a { color: var(--title); }
+.result { background: var(--surface); border: 2px solid var(--title); border-radius: 12px; padding: 1.25rem; display: grid; gap: .6rem; }
+.result h2 { font-family: var(--font-display); color: var(--title); margin: 0; font-size: 1.5rem; }
+.result p { margin: 0; }
+.btn {
+  justify-self: start; font: inherit; font-weight: 700; color: #fff; background: var(--title);
+  border: 0; border-radius: 8px; padding: .6rem 1.1rem; cursor: pointer;
+}
+:root:not([data-theme="light"]) .btn { color: var(--bg); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .btn { color: #fff; } }
+:root[data-theme="light"] .btn { color: #fff; }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+footer { font-size: .85rem; color: var(--muted); display: grid; gap: .35rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+footer p { margin: 0; }
+footer .copyright { color: var(--title); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .opt { transition: border-color .15s, background-color .15s; }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <p class="eyebrow">UX writing · ETIB, USJ · Session 1B</p>
+    <h1>Microcopy recap quiz</h1>
+    <p class="intro">8 questions on the parts of microcopy from last session. Pick one answer per question: you'll see straight away if it's right, and why. It takes about 8 minutes.</p>
+    <div class="score" aria-live="polite">
+      <span>Score <strong id="score">0 / 8</strong></span>
+      <span id="left">8 questions left</span>
+    </div>
+  </header>
+
+  <ol class="questions" id="questions"></ol>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <h2 id="result-title">Your score</h2>
+    <p id="result-text"></p>
+    <p>We'll go through the answers together now.</p>
+    <button class="btn" id="restart" type="button">Start again</button>
+  </section>
+
+  <footer>
+    <p>All interface strings come from Budeezy, a fictional budgeting app created for this course.</p>
+    <p class="copyright">© 2026 Marie-Aude Sourd, User Wizard. All rights reserved.</p>
+  </footer>
+</main>
+
+<script>
+const QUESTIONS = [
+  { context: "Under the email field, after the user tries to continue:",
+    string: "Enter an email address in the correct format, like name@example.com",
+    ask: "What is this?",
+    options: ["Helper text", "Error message", "Placeholder", "Tooltip"], correct: 1,
+    why: "<b>Error message:</b> it appears after the user acts and tells them how to fix the problem." },
+  { context: "On the Budeezy dashboard, before any bank is connected:",
+    string: "No spending to show yet. Connect a bank to see where your money goes.",
+    ask: "What is this?",
+    options: ["Onboarding", "Notification", "Empty state", "Error message"], correct: 2,
+    why: "<b>Empty state:</b> it says why the screen is empty and gives one next step, “Connect a bank”." },
+  { context: "Under the password field, before the user types anything:",
+    string: "Use at least 8 characters",
+    ask: "What is this?",
+    options: ["Helper text", "Error message", "Label", "Placeholder"], correct: 0,
+    why: "<b>Helper text:</b> it appears before the user acts, to prevent the error. A placeholder would disappear as soon as they start typing." },
+  { context: "A message slides in at the bottom of the screen for a few seconds after the user saves a budget:",
+    string: "Budget saved",
+    ask: "What is this?",
+    options: ["Tooltip", "Empty state", "Confirmation (toast)", "Onboarding"], correct: 2,
+    why: "<b>Confirmation:</b> it tells the user the action worked, then gets out of the way." },
+  { context: "A user's Budeezy Plus payment failed.",
+    ask: "Which label is best for the primary button?",
+    options: ["OK", "Learn more", "Update payment method", "Continue"], correct: 2,
+    why: "<b>Call to action:</b> the label predicts what happens next and leads to the most direct fix. “OK” and “Learn more” don't." },
+  { context: "A user is about to delete their Budeezy account. This can't be undone.",
+    ask: "Which label is best for the button in the confirmation dialog?",
+    options: ["Yes", "Confirm", "OK", "Delete account"], correct: 3,
+    why: "<b>Irreversible action:</b> it deserves one confirmation step, with a specific label. Never “Yes”." },
+  { context: "The heading says “Register to vote” and the button just below says “Start”.",
+    ask: "What should the button's accessible name, read by screen readers, be?",
+    options: ["“Button”", "“Start voter registration”", "“Begin the process”", "“Click here”"], correct: 1,
+    why: "<b>Accessible name:</b> screen reader users get the full context, and the name still contains the visible word “Start” (WCAG 2.5.3 Label in Name).",
+    source: 'Example adapted from Yael Ben-David, <i>The Fundamentals of UX Writing</i>, Fig. 2-23. W3C, <a href="https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html" target="_blank" rel="noopener">Understanding SC 2.5.3 Label in Name</a>.' },
+  { context: "In last session's teardown, we scored every string on three qualities.",
+    ask: "Which three?",
+    options: ["Short, friendly, original", "Clear, concise, helpful", "Correct, formal, complete", "Bold, visible, consistent"], correct: 1,
+    why: "<b>Clear, concise and helpful:</b> the three qualities from the Google I/O 2017 talk.",
+    source: 'Google I/O 2017, <a href="https://www.youtube.com/watch?v=DIGfwUt53nI" target="_blank" rel="noopener">How Words Can Make Your Product Stand Out</a>.' }
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+const list = document.getElementById("questions");
+const scoreEl = document.getElementById("score");
+const leftEl = document.getElementById("left");
+const result = document.getElementById("result");
+let answers = [];
+
+function render() {
+  answers = QUESTIONS.map(() => null);
+  list.innerHTML = "";
+  QUESTIONS.forEach((q, i) => {
+    const li = document.createElement("li");
+    li.className = "q";
+    li.setAttribute("aria-labelledby", "q" + i + "-ask");
+    li.innerHTML =
+      '<p class="q-num">Question ' + (i + 1) + ' of ' + QUESTIONS.length + '</p>' +
+      '<p class="context">' + q.context + '</p>' +
+      (q.string ? '<p class="string">' + q.string + '</p>' : '') +
+      '<p class="ask" id="q' + i + '-ask">' + q.ask + '</p>' +
+      '<div class="options" role="group" aria-labelledby="q' + i + '-ask">' +
+      q.options.map((o, j) =>
+        '<button type="button" class="opt" id="q' + i + 'o' + j + '" data-q="' + i + '" data-o="' + j + '">' +
+        '<span class="letter">' + LETTERS[j] + '</span><span class="label">' + o + '</span><span class="tag"></span></button>'
+      ).join("") +
+      '</div>' +
+      '<div class="feedback" id="q' + i + '-fb" aria-live="polite"></div>';
+    list.appendChild(li);
+  });
+  result.hidden = true;
+  update();
+}
+
+function answer(qi, oi) {
+  if (answers[qi] !== null) return;
+  answers[qi] = oi;
+  const q = QUESTIONS[qi];
+  const right = oi === q.correct;
+  document.querySelectorAll('.opt[data-q="' + qi + '"]').forEach(btn => {
+    const j = Number(btn.dataset.o);
+    btn.disabled = true;
+    const tag = btn.querySelector(".tag");
+    if (j === q.correct) { btn.classList.add("correct"); tag.textContent = right ? "✓ Your answer" : "✓ Correct answer"; }
+    else if (j === oi) { btn.classList.add("wrong"); tag.textContent = "✗ Your answer"; }
+    else btn.classList.add("dim");
+  });
+  document.getElementById("q" + qi + "-fb").innerHTML =
+    '<p class="verdict ' + (right ? 'ok">Correct.' : 'bad">Not quite. The answer is ' + LETTERS[q.correct] + '.') + '</p>' +
+    '<p class="why">' + q.why + '</p>' +
+    (q.source ? '<p class="source">Source: ' + q.source + '</p>' : '');
+  update();
+}
+
+function update() {
+  const done = answers.filter(a => a !== null).length;
+  const score = answers.filter((a, i) => a === QUESTIONS[i].correct).length;
+  const total = QUESTIONS.length;
+  scoreEl.textContent = score + " / " + total;
+  leftEl.textContent = done === total ? "All questions answered" : (total - done) + (total - done === 1 ? " question left" : " questions left");
+  if (done === total) {
+    document.getElementById("result-title").textContent = "Your score: " + score + " / " + total;
+    document.getElementById("result-text").textContent =
+      score === total ? "Every answer right. Well done." :
+      "You got " + score + " of " + total + " right. Scroll up to see the explanations for the ones you missed.";
+    result.hidden = false;
+  }
+}
+
+list.addEventListener("click", e => {
+  const btn = e.target.closest(".opt");
+  if (btn) answer(Number(btn.dataset.q), Number(btn.dataset.o));
+});
+document.getElementById("restart").addEventListener("click", () => {
+  render();
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
+render();
+</script>
+</body>
+</html>

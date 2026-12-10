@@ -41,22 +41,9 @@ Each quiz opens a session and checks what the group remembers from the session b
 
 Budeezy is a fictional budgeting app used throughout the course. See [case-study/budeezy](case-study/budeezy/) for the screenshots and the links to the two prototypes.
 
-## Illustrations
-
-The slide illustrations, as PNG (2400 x 1200) and SVG:
-
-- [Module 1](illustrations/module-1/)
-- [Module 2](illustrations/module-2/)
-- [Scripts](illustrations/scripts/) that generate the Module 2 illustrations
-
 ## Examples
 
 - [GOV.UK Design System](examples/govuk-design-system/): cropped screenshots of components
-
-## Tools
-
-- [`tools/md2html.py`](tools/md2html.py): turns a participant pack written in Markdown into HTML, ready to print to PDF.
-- [`tools/make-module2-recap-quizzes.py`](tools/make-module2-recap-quizzes.py): builds the Module 2 recap quizzes from a template. It was written for the original working folder, so its file paths need adjusting before you run it here.
 
 ## Licence
 

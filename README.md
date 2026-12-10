@@ -39,7 +39,7 @@ Each quiz opens a session and checks what the group remembers from the session b
 
 ## Case study: Budeezy
 
-Budeezy is a fictional budgeting app used throughout the course. See [case-study/budeezy](case-study/budeezy/) for the screenshots and the links to the two prototypes.
+Budeezy is a fictional budgeting app used throughout the course. See [case-study/budeezy](case-study/budeezy/) for the links to the two prototypes.
 
 ## Examples
 

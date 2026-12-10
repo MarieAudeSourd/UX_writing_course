@@ -12,7 +12,3 @@ You can open a given screen and state with URL parameters:
 - `screen`: `welcome`, `create-account`, `check-email`, `connect-bank`, `dashboard`
 - `state`: `default`, `error-email`, `error-password`, `error-email-used`, `error-required`, `toast`, `empty`, `tooltip`
 - `copy`: `original`, `rewritten`
-
-## Screenshots
-
-[`screenshots/`](screenshots/) holds each screen in its original and rewritten version. Files ending in `-crop` show the phone screen only.

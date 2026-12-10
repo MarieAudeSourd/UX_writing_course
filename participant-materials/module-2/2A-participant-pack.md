@@ -35,25 +35,25 @@ The project for every card: **Budeezy Plus users (€4.99 a month) can cancel in
 **My goal:** Cancelling must be as easy as subscribing. No pressure tactics.
 **What I know:** In Germany, the law on online contracts (BGB § 312k) requires a cancellation button with clear wording such as "Cancel contracts here", leading straight to a confirmation page.
 **What worries me:** A retention offer that looks like the way to cancel. Anything that could be read as a trick.
-**I say if asked:** "The final button must say that it cancels. And I approve the wording before launch."
+**If the writer asks, I say:** "The final button must say that it cancels. And I approve the wording before launch."
 
 ### Product
 **My goal:** Keep as many subscribers as possible.
 **What I want:** One retention offer, 50% off for the next 2 months, shown to everyone who starts cancelling.
 **What worries me:** Users leaving without seeing the offer.
-**I say if asked:** "The offer should be the first thing people see. Can we make it big?"
+**If the writer asks, I say:** "The offer should be the first thing people see. Can we make it big?"
 
 ### Brand
 **My goal:** Every message sounds like Budeezy: "the friend who is good with money and never judges you".
 **Our voice:** Straight about money, not preachy. On your side, not an institution protecting itself.
 **What worries me:** Guilt and drama: "We're sad to see you go", "Are you sure you want to give up on your goals?"
-**I say if asked:** "Leaving should feel as respectful as joining."
+**If the writer asks, I say:** "Leaving should feel as respectful as joining."
 
 ### Support
 **My goal:** Fewer tickets.
 **What I know:** Today's top 3 questions about cancelling: "Will I be charged again?", "Do I lose my data?", "Until when can I use Plus?"
 **What worries me:** The new flow not answering them, so the tickets keep coming.
-**I say if asked:** "Answer those three questions before and after people confirm."
+**If the writer asks, I say:** "Answer those three questions before and after people confirm."
 
 ---
 

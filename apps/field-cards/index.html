@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Hind:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
 :root{
   --paper:#FFFCF8; --card:#FFFFFF; --ink:#3A2152; --muted:#6E5C82; --line:#ECDDF6;
   --violet:#6700BF; --magenta:#E3036F; --coral:#FB3463; --tint:#F5ECFC;
@@ -15,20 +17,6 @@
   --display:"League Spartan", "Arial Rounded MT Bold", system-ui, sans-serif;
   --body:"Hind", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#170B27; --card:#221236; --ink:#EFE4FA; --muted:#B9A7CF; --line:#3A2752;
-    --violet:#C9A2FF; --magenta:#FF6FA8; --coral:#FB3463; --tint:#2C1A45;
-    --do:#5CC98F; --dont:#F08278; --focus:#C9A2FF;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#170B27; --card:#221236; --ink:#EFE4FA; --muted:#B9A7CF; --line:#3A2752;
-  --violet:#C9A2FF; --magenta:#FF6FA8; --coral:#FB3463; --tint:#2C1A45;
-  --do:#5CC98F; --dont:#F08278; --focus:#C9A2FF;
 }
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-inline:16px;padding-block:0 48px}

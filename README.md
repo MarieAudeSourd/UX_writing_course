@@ -34,7 +34,7 @@ Each quiz opens a session and checks what the group remembers from the session b
 ## Participant materials
 
 - [Course schedule](participant-materials/UX-Writing-ETIB_Schedule-2027.ics) (calendar file)
-- Module 1: [Pre-reading for session 1B: How people read on screens](participant-materials/module-1/Pre-reading_1B_How-people-read-on-screens.docx)
+- Module 1: [Pre-reading for session 1B: How people read on screens](participant-materials/module-1/Pre-reading_1B_How-people-read-on-screens.pdf)
 - Module 2: participant packs for [2A](participant-materials/module-2/2A-participant-pack.pdf), [2B](participant-materials/module-2/2B-participant-pack.pdf), [2C](participant-materials/module-2/2C-participant-pack.pdf) and [2D](participant-materials/module-2/2D-participant-pack.pdf)
 
 ## Case study: Budeezy

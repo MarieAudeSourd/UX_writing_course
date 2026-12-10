@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
 /* Layout: one reading column; each question is a card; answers lock and explain in place. Colours follow the course CI. */
 :root {
   --bg: #fffcf8;
@@ -24,18 +26,6 @@
   --bad-bg: #fde8ef;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #17111d; --surface: #211829; --line: #3a2c47; --title: #c79bff; --concept: #d1aaff;
-    --text: #f1eaf6; --muted: #b5a6c2; --accent: #ff5fa2; --ok: #6fd69e; --ok-bg: #173327;
-    --bad: #ff7aa8; --bad-bg: #3a1726; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #17111d; --surface: #211829; --line: #3a2c47; --title: #c79bff; --concept: #d1aaff;
-  --text: #f1eaf6; --muted: #b5a6c2; --accent: #ff5fa2; --ok: #6fd69e; --ok-bg: #173327;
-  --bad: #ff7aa8; --bad-bg: #3a1726; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {

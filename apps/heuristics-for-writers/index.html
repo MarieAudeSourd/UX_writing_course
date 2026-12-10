@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Heuristics for Writers</title>
 <style>
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
 /* One column on phones, two on wide screens. Course colours. */
 :root { --bg:#fffcf8; --card:#ffffff; --violet:#6700bf; --magenta:#e3036f; --ink:#2a1f33; --muted:#6b5c78; --line:#eadff2; --font:"Helvetica Neue", Helvetica, Arial, sans-serif; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#17111d; --card:#211829; --violet:#c79bff; --magenta:#ff5fa2; --ink:#f1eaf6; --muted:#b5a6c2; --line:#3a2c47; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg:#17111d; --card:#211829; --violet:#c79bff; --magenta:#ff5fa2; --ink:#f1eaf6; --muted:#b5a6c2; --line:#3a2c47; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.4;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }

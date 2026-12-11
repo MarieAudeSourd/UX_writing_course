@@ -23,7 +23,7 @@ Tip: think about what happens before, during and after the user selects the butt
 
 ---
 
-## 2. Our voice chart (slide 21, groups, 20 minutes)
+## 2. Our voice chart (slide 22, groups, 20 minutes)
 
 **Users should describe Budeezy as:** …………………………………………
 
@@ -40,7 +40,7 @@ Messages to try: a monthly spending summary · a failed payment.
 
 ---
 
-## 3. Tone matrix in action (slide 26, groups, 30 minutes)
+## 3. Tone matrix in action (slide 27, groups, 30 minutes)
 
 | Moment | User feels | Tone | Our words |
 |---|---|---|---|
